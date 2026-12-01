@@ -46,14 +46,17 @@ namespace SayehBanTools.Framework.ConnectionDB
             }
             catch (FormatException ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("SqlServerConnection.ConnectionString", "SQL_FORMAT_ERROR", ex.Message, ex);
                 throw new InvalidOperationException("Invalid Base64 string in encrypted data.", ex);
             }
             catch (CryptographicException ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("SqlServerConnection.ConnectionString", "SQL_DECRYPT_ERROR", ex.Message, ex);
                 throw new InvalidOperationException("Decryption failed. Check the initVector or passPhrase.", ex);
             }
             catch (Exception ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("SqlServerConnection.ConnectionString", "SQL_CONN_ERROR", ex.Message, ex);
                 throw new Exception(ex.Message);
             }
         }
@@ -117,14 +120,17 @@ namespace SayehBanTools.Framework.ConnectionDB
             }
             catch (FormatException ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("SqlServerConnection.ConnectionString", "SQL_FORMAT_ERROR", ex.Message, ex);
                 throw new InvalidOperationException("Invalid Base64 string in encrypted data.", ex);
             }
             catch (CryptographicException ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("SqlServerConnection.ConnectionString", "SQL_DECRYPT_ERROR", ex.Message, ex);
                 throw new InvalidOperationException("Decryption failed. Check the initVector or passPhrase.", ex);
             }
             catch (Exception ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("SqlServerConnection.ConnectionString", "SQL_CONN_ERROR", ex.Message, ex);
                 throw new Exception(ex.Message);
             }
 
@@ -193,14 +199,17 @@ namespace SayehBanTools.Framework.ConnectionDB
             }
             catch (FormatException ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("SqlServerConnection.ConnectionString", "SQL_FORMAT_ERROR", ex.Message, ex);
                 throw new InvalidOperationException("Invalid Base64 string in encrypted data.", ex);
             }
             catch (CryptographicException ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("SqlServerConnection.ConnectionString", "SQL_DECRYPT_ERROR", ex.Message, ex);
                 throw new InvalidOperationException("Decryption failed. Check the initVector or passPhrase.", ex);
             }
             catch (Exception ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("SqlServerConnection.ConnectionString", "SQL_CONN_ERROR", ex.Message, ex);
                 throw new Exception(ex.Message);
             }
         }

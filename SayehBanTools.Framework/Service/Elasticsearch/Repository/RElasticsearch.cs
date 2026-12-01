@@ -40,6 +40,11 @@ namespace SayehBanTools.Framework.Service.Elasticsearch.Repository
                 onNext: response => Console.WriteLine($"Indexed {response.Items.Count} documents"),
                 onError: ex =>
                 {
+                    Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError(
+                        "RElasticsearch.BulkAllAsync",
+                        "ELASTIC_BULKALL_ERROR",
+                        $"[BulkAll] Error on index {indexName}: {ex.Message}",
+                        ex);
                     Console.WriteLine($"[BulkAll] Error: {ex.Message}");
                     tcs.TrySetException(ex);
                 },

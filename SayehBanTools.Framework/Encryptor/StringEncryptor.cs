@@ -103,8 +103,13 @@ namespace SayehBanTools.Framework.Encryptor
                 string decrypted = await DecryptAsync(cipherText, initVector, passPhrase);
                 return prefix + decrypted;
             }
-            catch
+            catch (Exception ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportWarning(
+                    "StringEncryptor.DecryptConnectionStringAsync",
+                    "DECRYPT_WARNING",
+                    "رمزگشایی رشته اتصال ناموفق بود و مقدار خالی برگردانده شد.",
+                    ex);
                 return string.Empty;
             }
         }

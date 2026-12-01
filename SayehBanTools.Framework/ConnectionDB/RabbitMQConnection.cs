@@ -55,14 +55,17 @@ namespace SayehBanTools.Framework.ConnectionDB
             }
             catch (FormatException ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("RabbitMQConnection", "RABBITMQ_FORMAT_ERROR", ex.Message, ex);
                 throw new InvalidOperationException("Invalid Base64 string in encrypted data.", ex);
             }
             catch (CryptographicException ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("RabbitMQConnection", "RABBITMQ_DECRYPT_ERROR", ex.Message, ex);
                 throw new InvalidOperationException("Decryption failed. Check the initVector or passPhrase.", ex);
             }
             catch (Exception ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("RabbitMQConnection", "RABBITMQ_URI_ERROR", ex.Message, ex);
                 throw new InvalidOperationException("Failed to create RabbitMQ URI.", ex);
             }
         }
@@ -111,14 +114,17 @@ namespace SayehBanTools.Framework.ConnectionDB
             }
             catch (FormatException ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("RabbitMQConnection", "RABBITMQ_FORMAT_ERROR", ex.Message, ex);
                 throw new InvalidOperationException("Invalid Base64 string in encrypted data.", ex);
             }
             catch (CryptographicException ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("RabbitMQConnection", "RABBITMQ_DECRYPT_ERROR", ex.Message, ex);
                 throw new InvalidOperationException("Decryption failed. Check the initVector or passPhrase.", ex);
             }
             catch (Exception ex)
             {
+                Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportError("RabbitMQConnection", "RABBITMQ_URI_ERROR", ex.Message, ex);
                 throw new InvalidOperationException("Failed to create RabbitMQ URI.", ex);
             }
 

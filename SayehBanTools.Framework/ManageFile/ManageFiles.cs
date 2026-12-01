@@ -298,6 +298,11 @@ namespace SayehBanTools.Framework.ManageFile
                 }
                 catch (Exception ex)
                 {
+                    Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportWarning(
+                        "ManageFiles.ImageConverterHelper.ByteArrayToImage",
+                        "IMAGE_CONVERT_WARNING",
+                        "خطا در تبدیل بایت به تصویر: " + ex.Message,
+                        ex);
                     Debug.WriteLine("خطا در تبدیل بایت به تصویر: " + ex.Message);
                     return null;
                 }

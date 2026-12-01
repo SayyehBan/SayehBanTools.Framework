@@ -77,8 +77,13 @@ namespace SayehBanTools.Framework.AI.Ollama.gemma
                             await enumerator.DisposeAsync();
                     }
                 }
-                catch (OperationCanceledException)
+                catch (OperationCanceledException ex)
                 {
+                    Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportWarning(
+                        "LocalAiVisionAssistant.AskAsync",
+                        "OLLAMA_TIMEOUT_WARNING",
+                        "پاسخ دستیار هوش مصنوعی محلی به دلیل timeout قطع شد.",
+                        ex);
                     result.Append("\n\n[هشدار: پاسخ به دلیل timeout قطع شد]");
                 }
             }
@@ -173,8 +178,13 @@ namespace SayehBanTools.Framework.AI.Ollama.gemma
                             await enumerator.DisposeAsync();
                     }
                 }
-                catch (OperationCanceledException)
+                catch (OperationCanceledException ex)
                 {
+                    Infrastructure.Diagnostics.PackageDiagnosticsBridge.ReportWarning(
+                        "LocalAiVisionAssistant.AskWithImagesAsync",
+                        "OLLAMA_IMAGE_TIMEOUT_WARNING",
+                        "استریم تحلیل تصویر در دستیار هوش مصنوعی محلی ناتمام قطع شد.",
+                        ex);
                     result.Append("\n\n[پاسخ ناتمام - مدل استریم را قطع نکرد]");
                 }
             }
