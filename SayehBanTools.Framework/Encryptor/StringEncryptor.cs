@@ -48,12 +48,12 @@ namespace SayehBanTools.Framework.Encryptor
             });
 
         /// <summary>
-        /// رمزگذاری رشته با استاندارد امنیتی AES-256-GCM (دارای Salt و Nonce تصادفی و تگ احراز اصالت)
+        /// رمزگذاری سازگار با داده‌های قدیمی AES-256-CBC؛ خروجی برای ورودی یکسان قطعی است.
         /// </summary>
         /// <param name="plainText">متن ورودی</param>
-        /// <param name="initVector">وکتور اولیه (باید 16 بایت باشد؛ به‌عنوان لایه دوم کلید و داده احراز هویت‌شده استفاده می‌شود)</param>
+        /// <param name="initVector">وکتور اولیه (باید 16 بایت باشد)</param>
         /// <param name="passPhrase">عبارت عبور</param>
-        /// <returns>رشته رمزنگاری‌شده به‌صورت Base64</returns>
+        /// <returns>رشته رمزنگاری‌شده سازگار با نسخه‌های قبل به‌صورت Base64</returns>
         public static Task<string> EncryptAsync(string plainText, string initVector, string passPhrase)
             => RunAsTask(() =>
             {
@@ -64,7 +64,7 @@ namespace SayehBanTools.Framework.Encryptor
                 byte[] ivBytes = GetValidIV(initVector);
                 try
                 {
-                    return EncryptV2Core(plainText, passPhrase, ivBytes);
+                    return EncryptLegacyV1Core(plainText, ivBytes, passPhrase);
                 }
                 finally
                 {
@@ -348,6 +348,36 @@ namespace SayehBanTools.Framework.Encryptor
             finally
             {
                 Array.Clear(keyBytes, 0, keyBytes.Length);
+            }
+        }
+
+        private static string EncryptLegacyV1Core(string plainText, byte[] ivBytes, string passPhrase)
+        {
+            byte[] keyBytes = DeriveLegacyKeyFromPassPhrase(passPhrase);
+            byte[] plainBytes = Encoding.UTF8.GetBytes(plainText);
+            try
+            {
+                using Aes aes = Aes.Create();
+                aes.Mode = CipherMode.CBC;
+                aes.Padding = PaddingMode.PKCS7;
+                aes.Key = keyBytes;
+                aes.IV = ivBytes;
+
+                using ICryptoTransform encryptor = aes.CreateEncryptor();
+                byte[] cipherBytes = encryptor.TransformFinalBlock(plainBytes, 0, plainBytes.Length);
+                try
+                {
+                    return Convert.ToBase64String(cipherBytes);
+                }
+                finally
+                {
+                    Array.Clear(cipherBytes, 0, cipherBytes.Length);
+                }
+            }
+            finally
+            {
+                Array.Clear(keyBytes, 0, keyBytes.Length);
+                Array.Clear(plainBytes, 0, plainBytes.Length);
             }
         }
 
